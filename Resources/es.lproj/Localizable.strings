@@ -104,6 +104,7 @@
 "apropos_auteurs" = "Starbudweiser & Claude Code (Anthropic)";
 "apropos_licence" = "Licencia MIT. © 2026 Starbudweiser.";
 "apropos_garantie" = "Software proporcionado «tal cual», sin garantía de ningún tipo.";
+"apropos_soutien" = "Apoyar el proyecto";
 "reglages" = "Ajustes";
 "iconiq.lancer" = "Abrir iCONIQ tras el envío";
 "upd.auto" = "Instalar las actualizaciones automáticamente";

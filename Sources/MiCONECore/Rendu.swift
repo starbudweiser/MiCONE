@@ -296,7 +296,6 @@ public enum Rendu {
         }
         if r.verre { contour(c, faceChemin, .blanc(clair ? 200.0 / 255 : 110.0 / 255), 5) }
         c.restoreGState()
-        contour(c, faceChemin, .noir(45.0 / 255), 1.5)
         return c.makeImage()!
     }
 
