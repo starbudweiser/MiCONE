@@ -136,6 +136,8 @@ struct MainView: View {
             .padding(Socle.M.space3)
             }
             .scrollIndicators(.automatic)
+            .socleWatermark { MotifFiligrane() }
+            .clipShape(RoundedRectangle(cornerRadius: Socle.M.radiusMd))
         }
         .frame(width: 300)
     }
