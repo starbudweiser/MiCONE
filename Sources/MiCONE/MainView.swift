@@ -136,8 +136,6 @@ struct MainView: View {
             .padding(Socle.M.space3)
             }
             .scrollIndicators(.automatic)
-            .socleWatermark { MotifFiligrane() }
-            .clipShape(RoundedRectangle(cornerRadius: Socle.M.radiusMd))
         }
         .frame(width: 300)
     }
@@ -237,7 +235,7 @@ enum TailleFenetre {
 /// Haut de la fenêtre (Socle, « une seule ligne alignée ») : rangée de 52 px sur l'axe des boutons de fenêtre.
 enum HautFenetre {
     static let rangee: CGFloat = 52
-    static let departNom: CGFloat = 104
+    static let departNom: CGFloat = 92   // 20 px d'air après le bouton vert
     static let margeDroite: CGFloat = 18
 }
 

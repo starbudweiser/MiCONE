@@ -11,6 +11,7 @@ Automatic background removal (`ia.detourer_auto`): icon plate → numpy magic wa
 - Tests: `swift test`. Command line: `MiCONE --cli image.png [more…] [--sortie DIR] [--fond sombre] [--taille 72] [--png]`. Quiet launch for tests: `SPLASH_QUIET=1 SKYRIM_TOOLS_NO_UPDATE_CHECK=1 open -g -n MiCONE.app --args image.png`.
 - Brand: the lowercase "i" of the name takes the logo blue (#4090f0) wherever the name is written (`Socle.brand`, `Brand.color`).
 - Dependent windows (About, AI dialog, update window, alerts) open centred on the app window (`updaterCenter()`); native open/save/colour panels are placed by macOS.
+- No sidebar watermark in this app (removed at Stéphan's request, 2026-12-01): do not add Socle's `socleWatermark`.
 
 ## About and updates
 - About: menu "About MiCONE" (app menu) or ⓘ button → `About` (300 px column, 28 px margins, Socle model). README has an English About section.

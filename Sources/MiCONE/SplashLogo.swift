@@ -21,10 +21,10 @@ struct SplashLogo: View {
 
     private static func phase(_ t: Double, _ debut: Double, _ duree: Double) -> Double { min(1, max(0, (t - debut) / duree)) }
 
-    fileprivate static let cadre = CGRect(x: 80, y: 160, width: 640, height: 480)   // axe du trait blanc, repère 800 × 800 du motif
-    fileprivate static let trait: CGFloat = 40, rayonCadre: CGFloat = 50
-    fileprivate static let grande = [CGPoint(x: 130, y: 600), CGPoint(x: 330, y: 330), CGPoint(x: 530, y: 600)]
-    fileprivate static let petite = [CGPoint(x: 400, y: 600), CGPoint(x: 540, y: 440), CGPoint(x: 670, y: 600)]
+    private static let cadre = CGRect(x: 80, y: 160, width: 640, height: 480)   // axe du trait blanc, repère 800 × 800 du motif
+    private static let trait: CGFloat = 40, rayonCadre: CGFloat = 50
+    private static let grande = [CGPoint(x: 130, y: 600), CGPoint(x: 330, y: 330), CGPoint(x: 530, y: 600)]
+    private static let petite = [CGPoint(x: 400, y: 600), CGPoint(x: 540, y: 440), CGPoint(x: 670, y: 600)]
     private static let bleu = Color(red: 0x46 / 255, green: 0x96 / 255, blue: 1)
     private static let soleil = Color(red: 1, green: 0xb8 / 255, blue: 0x30 / 255)
 
@@ -64,25 +64,6 @@ struct SplashLogo: View {
             if km > 0 {
                 var p = Path(); p.addLines(pts); p.closeSubpath()
                 interieur.fill(p.offsetBy(dx: 0, dy: 340 * (1 - km)), with: .color(Self.bleu))
-            }
-        }
-    }
-}
-
-/// Filigrane de la colonne de gauche (Socle) : le motif seul, d'une seule teinte (celle du premier plan), calé en bas de son carré.
-struct MotifFiligrane: View {
-    var body: some View {
-        Canvas { g, size in
-            let enc = SplashLogo.cadre.insetBy(dx: -SplashLogo.trait / 2, dy: -SplashLogo.trait / 2)
-            let s = size.width / enc.width
-            g.translateBy(x: 0, y: size.height - enc.height * s)
-            g.scaleBy(x: s, y: s)
-            g.translateBy(x: -enc.minX, y: -enc.minY)
-            g.stroke(Path(roundedRect: SplashLogo.cadre, cornerRadius: SplashLogo.rayonCadre, style: .circular), with: .foreground, lineWidth: SplashLogo.trait)
-            g.fill(Path(ellipseIn: CGRect(x: 470, y: 230, width: 130, height: 130)), with: .foreground)
-            for points in [SplashLogo.petite, SplashLogo.grande] {
-                var p = Path(); p.addLines(points); p.closeSubpath()
-                g.fill(p, with: .foreground)
             }
         }
     }
