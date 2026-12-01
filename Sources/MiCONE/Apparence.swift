@@ -20,11 +20,12 @@ enum Apparence {
         for w in NSApp.windows { habiller(w) }
     }
 
-    /// En sable, la barre de titre prend la surface Socle ; en sombre, celle du système reste.
+    /// En sable, la barre de titre des fenêtres secondaires prend la surface Socle ; en sombre, celle du système reste.
+    /// La fenêtre principale (contenu plein cadre) garde toujours sa barre transparente.
     static func habiller(_ w: NSWindow) {
         guard w.styleMask.contains(.titled), !(w is NSPanel) else { return }
         let clair = choix == sable
-        w.titlebarAppearsTransparent = clair
+        w.titlebarAppearsTransparent = clair || w.styleMask.contains(.fullSizeContentView)
         w.backgroundColor = clair ? NSColor(Socle.C.surfaceRaised) : .windowBackgroundColor
     }
 }

@@ -10,19 +10,18 @@ struct MainView: View {
     @AppStorage(Apparence.cle) private var apparence = Apparence.sombre
 
     var body: some View {
-        VStack(spacing: Socle.M.space3) {
+        VStack(spacing: 0) {
             header
             HStack(alignment: .top, spacing: Socle.M.space3) {
                 sidebar
                 work
             }
+            .padding(Socle.M.space3)
         }
-        .padding(Socle.M.space3)
+        // Une seule ligne en haut (Socle) : l'en-tête partage la ligne des boutons de fenêtre.
+        .ignoresSafeArea(.container, edges: .top)
         .background(Socle.C.bg)
         .background(AjusteFenetre())
-        // En sable, la barre de titre prend la surface Socle ; en sombre, celle du système reste.
-        .toolbarBackground(Socle.C.surfaceRaised, for: .windowToolbar)
-        .toolbarBackground(Apparence.estSable(apparence) ? .visible : .automatic, for: .windowToolbar)
         .onChange(of: apparence) { Apparence.appliquer() }
         .onDrop(of: [.fileURL], isTargeted: $m.depotSurvol) { providers in
             guard let p = providers.first else { return false }
@@ -37,28 +36,28 @@ struct MainView: View {
     // MARK: En-tête
 
     private var header: some View {
-        Panel(raised: true) {
-            HStack(spacing: Socle.M.space2) {
-                Text(branded: "MiCONE").socle(Socle.T.title).foregroundStyle(Socle.C.textStrong)
-                Text(L("sous_titre")).socle(Socle.T.meta).foregroundStyle(Socle.C.textSubtle)
-                Spacer()
-                updateLabel
-                BarButton(symbol: "info.circle", help: L("apropos_menu")) { About.show() }
-                Menu {
-                    Button(L("upd.menu")) { UpdateEngine.shared.checkNow() }
-                    Toggle(L("upd.auto"), isOn: $autoUpdate)
-                    Toggle(L("iconiq.lancer"), isOn: $lancerIconiQ)
-                    Divider()
-                    Picker(L("apparence"), selection: $apparence) {
-                        Text(L("apparence_sable")).tag(Apparence.sable)
-                        Text(L("apparence_sombre")).tag(Apparence.sombre)
-                    }
-                } label: { BarGlyph(symbol: "gearshape") }
-                    .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize().help(L("reglages")).accessibilityLabel(L("reglages"))
-            }
-            .padding(.horizontal, Socle.M.space3)
-            .frame(height: Socle.M.sizeBar)
+        HStack(spacing: Socle.M.space2) {
+            Text(branded: "MiCONE").socle(Socle.T.title).foregroundStyle(Socle.C.textStrong)
+            Text(L("sous_titre")).socle(Socle.T.meta).foregroundStyle(Socle.C.textSubtle)
+            Spacer()
+            updateLabel
+            BarButton(symbol: "info.circle", help: L("apropos_menu")) { About.show() }
+            Menu {
+                Button(L("upd.menu")) { UpdateEngine.shared.checkNow() }
+                Toggle(L("upd.auto"), isOn: $autoUpdate)
+                Toggle(L("iconiq.lancer"), isOn: $lancerIconiQ)
+                Divider()
+                Picker(L("apparence"), selection: $apparence) {
+                    Text(L("apparence_sable")).tag(Apparence.sable)
+                    Text(L("apparence_sombre")).tag(Apparence.sombre)
+                }
+            } label: { BarGlyph(symbol: "gearshape") }
+                .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize().help(L("reglages")).accessibilityLabel(L("reglages"))
         }
+        .padding(.leading, HautFenetre.departNom).padding(.trailing, HautFenetre.margeDroite)
+        .frame(height: HautFenetre.rangee)
+        .background(Socle.C.surfaceRaised)
+        .overlay(alignment: .bottom) { Rectangle().fill(Socle.C.border).frame(height: 1) }
     }
 
     /// Message de mise à jour, à gauche du bouton « À propos ».
@@ -233,6 +232,13 @@ enum TailleFenetre {
     static let defaut = NSSize(width: 940, height: 1062)
 }
 
+/// Haut de la fenêtre (Socle, « une seule ligne alignée ») : rangée de 52 px sur l'axe des boutons de fenêtre.
+enum HautFenetre {
+    static let rangee: CGFloat = 52
+    static let departNom: CGFloat = 104
+    static let margeDroite: CGFloat = 18
+}
+
 private struct AjusteFenetre: NSViewRepresentable {
     func makeNSView(context: Context) -> NSView { Probe() }
     func updateNSView(_ v: NSView, context: Context) {}
@@ -243,6 +249,15 @@ private struct AjusteFenetre: NSViewRepresentable {
             guard !fait, let w = window else { return }
             fait = true
             w.isRestorable = false
+            // Contenu sous la barre de titre transparente ; la barre d'outils vide descend les boutons de fenêtre.
+            w.styleMask.insert(.fullSizeContentView)
+            w.titlebarAppearsTransparent = true
+            w.titleVisibility = .hidden
+            w.titlebarSeparatorStyle = .none
+            let barre = NSToolbar(identifier: "main")
+            barre.showsBaselineSeparator = false
+            w.toolbar = barre
+            w.toolbarStyle = .unified
             for delai in [0.0, 0.3] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delai) { [weak w] in
                     guard let w else { return }
