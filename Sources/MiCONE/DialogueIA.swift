@@ -20,6 +20,7 @@ enum DialogueIA {
         }
         guard let w = fenetre else { return }
         w.updaterCenter()   // au centre de la fenêtre de l'appli (règle Socle)
+        Apparence.habiller(w)
         w.present()
     }
 }

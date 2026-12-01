@@ -106,6 +106,9 @@
 "apropos_garantie" = "Software proporcionado «tal cual», sin garantía de ningún tipo.";
 "apropos_soutien" = "Apoyar el proyecto";
 "reglages" = "Ajustes";
+"apparence" = "Apariencia";
+"apparence_sable" = "Arena (claro)";
+"apparence_sombre" = "Oscuro";
 "iconiq.lancer" = "Abrir iCONIQ tras el envío";
 "upd.auto" = "Instalar las actualizaciones automáticamente";
 "upd.available" = "La versión %@ está disponible.";

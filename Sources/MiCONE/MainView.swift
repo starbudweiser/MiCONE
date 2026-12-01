@@ -7,6 +7,7 @@ struct MainView: View {
     @ObservedObject var maj = UpdateEngine.shared
     @AppStorage("autoUpdate") private var autoUpdate = true
     @AppStorage("lancerIconiQ") private var lancerIconiQ = false
+    @AppStorage(Apparence.cle) private var apparence = Apparence.sombre
 
     var body: some View {
         VStack(spacing: Socle.M.space3) {
@@ -19,6 +20,10 @@ struct MainView: View {
         .padding(Socle.M.space3)
         .background(Socle.C.bg)
         .background(AjusteFenetre())
+        // En sable, la barre de titre prend la surface Socle ; en sombre, celle du système reste.
+        .toolbarBackground(Socle.C.surfaceRaised, for: .windowToolbar)
+        .toolbarBackground(Apparence.estSable(apparence) ? .visible : .automatic, for: .windowToolbar)
+        .onChange(of: apparence) { Apparence.appliquer() }
         .onDrop(of: [.fileURL], isTargeted: $m.depotSurvol) { providers in
             guard let p = providers.first else { return false }
             _ = p.loadObject(ofClass: URL.self) { url, _ in
@@ -43,6 +48,11 @@ struct MainView: View {
                     Button(L("upd.menu")) { UpdateEngine.shared.checkNow() }
                     Toggle(L("upd.auto"), isOn: $autoUpdate)
                     Toggle(L("iconiq.lancer"), isOn: $lancerIconiQ)
+                    Divider()
+                    Picker(L("apparence"), selection: $apparence) {
+                        Text(L("apparence_sable")).tag(Apparence.sable)
+                        Text(L("apparence_sombre")).tag(Apparence.sombre)
+                    }
                 } label: { BarGlyph(symbol: "gearshape") }
                     .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize().help(L("reglages")).accessibilityLabel(L("reglages"))
             }
@@ -239,6 +249,7 @@ private struct AjusteFenetre: NSViewRepresentable {
                     let zone = (w.screen ?? NSScreen.main)?.visibleFrame.size ?? NSSize(width: 1440, height: 900)
                     w.setContentSize(NSSize(width: min(TailleFenetre.defaut.width, zone.width), height: min(TailleFenetre.defaut.height, zone.height - 40)))
                     w.socleCenter()
+                    Apparence.habiller(w)
                 }
             }
         }

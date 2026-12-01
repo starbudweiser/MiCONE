@@ -34,11 +34,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Le splash part avant que SwiftUI ouvre la fenêtre principale, pour pouvoir la retenir jusqu'à t = 2 s.
         let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""
         Splash.shared.start(Splash.Config(title: "MiCONE", accentLowercase: true, subtitle: L("splash_sous_titre"),
-                                          footer: version.isEmpty ? "" : "v" + version, iconView: AnyView(SplashLogo()), accent: Brand.color))
+                                          footer: version.isEmpty ? "" : "v" + version, iconView: AnyView(SplashLogo()), accent: Brand.logo))
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        Socle.apply()
+        Apparence.appliquer()
         Socle.brand("MiCONE", color: Brand.color)
         let updates = UpdateEngine.shared
         updates.configure(repo: "MiCONE", lang: { Lang.code })

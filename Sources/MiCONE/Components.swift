@@ -2,9 +2,11 @@ import AppKit
 import SwiftUI
 
 enum Brand {
-    /// Bleu du logo : la lettre « i » de MiCONE.
-    static let color = Color(red: 0x40 / 255, green: 0x90 / 255, blue: 0xf0 / 255)
-    static let nsColor = NSColor(srgbRed: 0x40 / 255, green: 0x90 / 255, blue: 0xf0 / 255, alpha: 1)
+    /// Bleu du logo : la lettre « i » de MiCONE, assombri sur le clair sable pour rester lisible.
+    static let color = Socle.dynamic(dark: (0.2510, 0.5647, 0.9412, 1), light: (0.1137, 0.3725, 0.7216, 1))
+    static let nsColor = NSColor(color)
+    /// Bleu du logo tel quel, pour le splash, toujours sombre.
+    static let logo = Color(red: 0x40 / 255, green: 0x90 / 255, blue: 0xf0 / 255)
 }
 
 struct Hint: View {

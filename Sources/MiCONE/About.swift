@@ -12,6 +12,7 @@ enum About {
     static func show() {
         if window == nil { window = makeWindow() }
         guard let window else { return }
+        Apparence.habiller(window)
         window.updaterCenter()   // au centre de la fenêtre de l'appli (règle Socle)
         window.present()
     }
@@ -19,7 +20,7 @@ enum About {
     private static func label(_ text: String, size: CGFloat = 12, bold: Bool = false, secondary: Bool = false) -> NSTextField {
         let field = NSTextField(wrappingLabelWithString: text)
         field.font = bold ? NSFont.boldSystemFont(ofSize: size) : NSFont.systemFont(ofSize: size)
-        field.textColor = secondary ? .secondaryLabelColor : .labelColor
+        field.textColor = NSColor(secondary ? Socle.C.textMuted : Socle.C.text)
         field.alignment = .center
         field.preferredMaxLayoutWidth = textWidth
         field.isSelectable = false
@@ -45,7 +46,7 @@ enum About {
 
     private static func supportLink() -> NSButton {
         let title = NSAttributedString(string: "♥ " + L("apropos_soutien"), attributes: [
-            .font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor.labelColor,
+            .font: NSFont.systemFont(ofSize: 12, weight: .medium), .foregroundColor: NSColor(Socle.C.text),
             .underlineStyle: NSUnderlineStyle.single.rawValue])
         let button = NSButton(title: "", target: supportOpener, action: #selector(SupportOpener.go))
         button.isBordered = false
