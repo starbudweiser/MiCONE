@@ -14,7 +14,9 @@ enum DialogueIA {
             w.title = L("ia_titre")
             w.isReleasedWhenClosed = false
             w.contentMinSize = NSSize(width: 600, height: 560)
-            w.contentView = NSHostingView(rootView: DialogueIAView(m: modele))
+            let vue = NSHostingView(rootView: DialogueIAView(m: modele))
+            vue.sizingOptions = []   // le contenu de la conversation ne doit jamais agrandir la fenêtre
+            w.contentView = vue
             w.setContentSize(NSSize(width: 720, height: 720))
             fenetre = w
         }
