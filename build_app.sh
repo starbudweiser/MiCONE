@@ -57,7 +57,7 @@ PLIST
 [ -n "${DEV:-}" ] && /usr/libexec/PlistBuddy -c "Add :LSEnvironment:SKYRIM_TOOLS_NO_UPDATE_CHECK string 1" "$APP/Contents/Info.plist"
 
 if [ -x "/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" ]; then
-    "/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" "$APP"   # signature stable « sKYCRASH Local Signing »
+    "/Volumes/OWC 6To/TAF/DEV/_TOOLS/sign_app.sh" "$APP"   # signature stable Developer ID
 else
     codesign --force --deep --sign - "$APP"   # signature ad hoc hors de ma machine
 fi
