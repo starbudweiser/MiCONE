@@ -1,0 +1,15 @@
+{
+  "nom": "MiCONE",
+  "lettre": 1,
+  "accent": "#4090f0",
+  "version": "2.2.5",
+  "date": ["24 décembre 2026", "December 24, 2026"],
+  "collection": "DESKTOP MAC TOOLKIT",
+  "auteurs": "Starbudweiser & Claude Code (Anthropic)",
+  "licence": "MIT",
+  "depot": "github.com/starbudweiser/MiCONE",
+  "icone": "../../assets/icon.png",
+  "img": "../img",
+  "sortie": "..",
+  "documents": ["presentation", "guide"]
+}
