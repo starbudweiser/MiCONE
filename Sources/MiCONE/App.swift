@@ -44,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let updates = UpdateEngine.shared
         updates.configure(repo: "MiCONE", lang: { Lang.code })
         updates.autoCheck = { UserDefaults.standard.object(forKey: "autoUpdate") as? Bool ?? true }
+        updates.autoInstall = { UserDefaults.standard.object(forKey: "autoUpdate") as? Bool ?? true }
         updates.canInstall = { !Modele.shared.aImage }   // un travail en cours n'est pas interrompu
         DispatchQueue.main.asyncAfter(deadline: .now() + 3) { updates.start() }
         let ouvrir = enAttente ?? CommandLine.arguments.dropFirst().first { FileManager.default.fileExists(atPath: $0) && ImageSource.estImage($0) }
