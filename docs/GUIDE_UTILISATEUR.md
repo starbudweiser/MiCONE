@@ -70,7 +70,7 @@ Options : `--sortie DOSSIER`, `--fond sombre|graphite|nuit|clair|perso`, `--coul
 
 ## Mises à jour et apparence
 
-Le menu ⚙ permet de rechercher les mises à jour, de les installer automatiquement (activé par défaut), de lancer iCONIQ après un envoi et de choisir l'apparence, Sombre ou Clair sable. La recherche a lieu au lancement, une fois par jour au plus, et rien n'est installé tant qu'une image est chargée.
+Le menu ⚙ permet de rechercher les mises à jour, de les installer automatiquement (activé par défaut), de lancer iCONIQ après un envoi et de choisir l'apparence, Sombre ou Clair sable. La recherche a lieu au lancement, une fois par jour au plus, et rien n'est installé tant qu'une image est chargée : la mise à jour vous est alors proposée. Après une installation automatique, l'appli se relance, sans prendre le focus si vous n'étiez pas dessus.
 
 L'interface suit la langue du Mac : français, anglais, espagnol ou italien (anglais sinon).
 

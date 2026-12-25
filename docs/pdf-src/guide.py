@@ -137,7 +137,8 @@ d.add(title(("Réglages", "Settings"), ("Mises à jour et apparence", "Updates a
                 "The ⚙ button offers “Check for Updates…”, automatic installation (on by default), launching iCONIQ after sending, and the appearance: Dark or Sand."),
                ("La recherche a lieu au lancement, une fois par jour au plus. MiCONE vérifie la somme SHA-256 et la signature Developer ID avant de se remplacer.",
                 "The check runs at launch, at most once a day. MiCONE verifies the SHA-256 and the Developer ID signature before replacing itself."),
-               ("Aucune installation tant qu'une image est chargée.", "Nothing is installed while an image is loaded."),
+               ("Aucune installation tant qu'une image est chargée : la mise à jour est alors proposée. Après une installation automatique, la relance ne prend pas le focus si vous n'étiez pas sur l'appli.",
+                "Nothing is installed while an image is loaded: the update is offered instead. After an automatic installation, the relaunch does not take focus if you were not using the app."),
                ("L'interface existe en français, anglais, espagnol et italien, selon la langue du Mac (anglais sinon).", "The interface comes in English, French, Spanish and Italian, following the Mac's language (English otherwise).")]) +
       h3(("Licence", "License")) +
       identity("MiCONE fait partie du DESKTOP MAC TOOLKIT.", "MiCONE is part of the DESKTOP MAC TOOLKIT.") +

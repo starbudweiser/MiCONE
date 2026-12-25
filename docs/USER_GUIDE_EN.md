@@ -70,7 +70,7 @@ Options: `--sortie DIR`, `--fond sombre|graphite|nuit|clair|perso`, `--couleur #
 
 ## Updates and appearance
 
-The ⚙ menu lets you check for updates, install them automatically (on by default), launch iCONIQ after sending and choose the appearance, Dark or Sand. The check runs at launch, at most once a day, and nothing is installed while an image is loaded.
+The ⚙ menu lets you check for updates, install them automatically (on by default), launch iCONIQ after sending and choose the appearance, Dark or Sand. The check runs at launch, at most once a day, and nothing is installed while an image is loaded: the update is offered to you instead. After an automatic installation the app relaunches, without taking focus if you were not using it.
 
 The interface follows the Mac's language: English, French, Spanish or Italian (English otherwise).
 
